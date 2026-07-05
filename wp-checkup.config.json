@@ -1,0 +1,8 @@
+{
+  "php": ["7.4", "8.3"],
+  "wp": "latest",
+  "urls": [],
+  "timeout": 300,
+  "skipStatic": false,
+  "skipRuntime": false
+}

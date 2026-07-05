@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<ruleset xmlns="http://pear.php.net/phpcs" name="PHPCompatWPCheckup">
+    <description>
+        PHPCompatibilityWP 相当の WordPress 向け PHP 互換性チェック。
+        PHPCompatibilityWP 2.1.x の ruleset が PHPCS 4 の配列プロパティ記法に
+        未対応のため、同内容を PHPCS 4 記法で再定義したもの。
+        (元: phpcompatibility/phpcompatibility-wp PHPCompatibilityWP/ruleset.xml)
+    </description>
+
+    <rule ref="PHPCompatibility">
+        <!-- wp-includes/compat.php の WP ポリフィルで担保される関数/定数を除外 -->
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.hash_hmacFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.json_encodeFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.json_decodeFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.hash_equalsFound"/>
+        <exclude name="PHPCompatibility.Constants.NewConstants.json_pretty_printFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.json_last_error_msgFound"/>
+        <exclude name="PHPCompatibility.Interfaces.NewInterfaces.jsonserializableFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.array_replace_recursiveFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.is_iterableFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.is_countableFound"/>
+        <exclude name="PHPCompatibility.Constants.NewConstants.imagetype_webpFound"/>
+        <exclude name="PHPCompatibility.Constants.NewConstants.img_webpFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.array_key_firstFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.array_key_lastFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.str_containsFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.str_starts_withFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.str_ends_withFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.array_is_listFound"/>
+        <!-- wp-includes/spl-autoload-compat.php (WP 4.6-5.2) -->
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.spl_autoload_registerFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.spl_autoload_unregisterFound"/>
+        <exclude name="PHPCompatibility.FunctionUse.NewFunctions.spl_autoload_functionsFound"/>
+    </rule>
+
+    <!-- WP 同梱の random_compat / sodium_compat ポリフィル -->
+    <rule ref="PHPCompatibilityParagonieSodiumCompat"/>
+
+    <!-- WP コアの mysql_to_rfc3339() を許可 -->
+    <rule ref="PHPCompatibility.Extensions.RemovedExtensions">
+        <properties>
+            <property name="functionWhitelist" type="array">
+                <element value="mysql_to_rfc3339"/>
+            </property>
+        </properties>
+    </rule>
+
+</ruleset>

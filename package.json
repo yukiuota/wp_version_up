@@ -1,0 +1,16 @@
+{
+  "name": "wp-checkup",
+  "version": "0.1.0",
+  "description": "WordPress / PHP バージョンアップ前のテーマ・プラグイン互換性チェックツール",
+  "type": "module",
+  "bin": {
+    "wp-checkup": "./src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20.18"
+  },
+  "scripts": {
+    "check": "node src/cli.mjs",
+    "setup": "composer install"
+  }
+}

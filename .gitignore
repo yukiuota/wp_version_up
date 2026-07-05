@@ -1,0 +1,16 @@
+vendor/
+node_modules/
+wp-checkup-report.md
+*.log
+.DS_Store
+
+# ローカル環境設定
+.claude/
+
+# 案件のテーマ/プラグインはコミットしない
+targets/*
+!targets/.gitkeep
+
+# 案件のレポートはコミットしない
+reports/*
+!reports/.gitkeep
